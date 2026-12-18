@@ -64,7 +64,7 @@ jobs:
             attempt=$((attempt + 1))
             echo "::group::git push (attempt ${attempt})"
             set +e
-            git push dokku HEAD:master --force 2>&1 | tee push.log
+            git push dokku HEAD:refs/heads/master --force 2>&1 | tee push.log
             status=${PIPESTATUS[0]}
             set -e
             echo "::endgroup::"
